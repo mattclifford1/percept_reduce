@@ -197,10 +197,9 @@ Pipelines must be run from the repo root (`plot_training_runs.py` hardcodes `./s
 - **There are no tests.** Nothing in the repo verifies a loss is sane, a split is the size you
   think, or a run didn't silently collapse. Several of the confirmed bugs in `FINDINGS.md`
   would have been caught by a five-line assertion.
-- **Nothing is seeded except the train/val/test split** (`proportions.get_indicies`, seed 42).
-  Network init and shuffling are unseeded, so runs are not reproducible and there is exactly
-  one seed per grid cell. The measured noise floor is ~±0.03 absolute MLP accuracy on CIFAR
-  (see `FINDINGS.md`), which is large relative to several of the effects being claimed.
+- **Every committed run is a single seed.** The measured noise floor is ~±0.03 absolute MLP
+  accuracy on CIFAR (see `FINDINGS.md`), which is large relative to several of the effects
+  being claimed.
 - **`FINDINGS.md` lists confirmed bugs; `TODO.md` tracks what is still open.** Read them before
   trusting any number in `saves/`. `MSSIM` and `LPIPS` are fixed; still open are `NLPD` using
   1 of 6 pyramid levels, three `DISTS` runs that are collapsed optimisation failures rather
